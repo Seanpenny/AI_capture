@@ -1,0 +1,723 @@
+--- PAGE 1 ---
+
+--- PAGE 2 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 2
+EMP Capturing Artificial Intelligence System
+System Analysis, Product Architecture, AI Orchestration, Database Design, UI Specification, and OpenCode Build
+Blueprint
+Purpose: create a commercial-grade AI document processing platform that converts medical form logging
+from manual data capturing into AI-assisted data validation. This document is written for both human
+understanding and direct use by an AI coding agent such as OpenCode.
+Important implementation note: use the included visuals as the exact design reference. The built application should feel
+like the generated UI: premium medical SaaS, dark navy command center, blue/white branding, polished splash screen,
+onboarding scenes, document viewer, extraction panel, validation queue, reports, analytics, settings, user management,
+and a fully connected database.
+Table of Contents
+●
+1. Executive Summary
+●
+2. Product Vision and Pain Points
+●
+3. Target Users and Operating Model
+●
+4. Visual UI Reference and Scene Specifications
+●
+5. End-to-End Functional Workflow
+●
+6. LangChain AI Orchestration Architecture
+●
+7. Open-Source AI Components and Their Jobs
+●
+8. Module-by-Module Functional Requirements
+●
+9. Database Architecture and Data Flow
+●
+10. Form Template and Dummy Data Generation
+●
+11. API, Backend, and Worker Queue Design
+●
+12. Security, Audit, and Compliance Readiness
+●
+13. Reports and Analytics Design
+●
+14. Build Plan for OpenCode
+●
+15. Acceptance Criteria and Test Scenarios
+
+--- PAGE 3 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 3
+1. Executive Summary
+The EMP Capturing Artificial Intelligence System is a full-stack medical document processing command center. It is
+designed to receive scanned forms, read them automatically, extract every important field, validate the fields, score the
+confidence of each result, allow a human user to approve or correct only what is necessary, and finally save the approved
+result into a structured database. The goal is not simply to type faster. The goal is automation: a machine-assisted
+pipeline where repetitive typing is reduced, the human role becomes quality control, and management gets visibility into
+throughput, errors, bottlenecks, and productivity.
+The application must be built as a real working system, not as a static mockup. The only dummy element is the medical
+data used for demonstration. All screens, buttons, tables, queues, metrics, validation statuses, document generation, file
+loading, OCR flow, AI extraction, field mapping, database writing, reports, analytics, settings, and user management must
+function end-to-end. When OpenCode completes the build, the application should open with the EMP splash screen,
+show onboarding scenes, route to the dashboard, display a batch of generated medical forms, process them through an
+AI pipeline, and allow the user to review, approve, save, export, and inspect the history.
+Core transformation: Kaelan or any data operator moves from data capturer to data checker. Instead of
+manually typing every patient, doctor, code, date, and order field, the operator checks AI-extracted fields
+and only intervenes when confidence is low, values are missing, or validation rules fail.
+2. Product Vision and Pain Points
+The observed business problem is that medical data logging is still highly manual in many environments. A worker
+receives scanned forms, looks at the form on one screen, then manually types the information into an internal system on
+another screen. This workflow can be accurate when done carefully, but it consumes many human hours, introduces
+typing errors, creates repetitive strain, and limits daily throughput. If one user averages about 120 forms per day, and an
+office has multiple operators, the company carries a daily labor cost simply to transfer data that already exists on a form
+into a structured system.
+The product vision is to preserve control while removing repetitive work. The system should not blindly submit medical
+data without review. Instead, it should automatically read the form, fill in the structured fields, explain confidence, flag
+suspicious fields, and push uncertain items into a validation queue. The user interface should make the AI feel visible: the
+document is on the left, extracted fields are on the right, raw OCR data is available, validation status is transparent, and
+every final save is traceable.
+Primary pain points solved:
+●
+Manual typing from scanned medical forms into a system is slow and repetitive.
+●
+Human errors can occur from wrong codes, unclear handwriting, duplicate records, or skipped fields.
+●
+Management cannot always see exactly where bottlenecks happen in the queue.
+●
+Data operators spend most of the day capturing rather than validating, improving, or supervising quality.
+●
+Old systems may not expose modern automation, analytics, or AI-assisted workflows.
+●
+Batch backlogs can grow when live work slows down or when old logs must be checked.
+
+--- PAGE 4 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 4
+3. Target Users and Operating Model
+Role
+Main Need
+System Support
+Data Operator / Checker
+Review AI-filled fields quickly and approve documents.
+Document viewer, form fields, raw data tab, validation tab, Save & Next, issue filters.
+Team Leader
+Monitor daily queue, errors, throughput, and user productivity.
+Dashboard, validation queue, batch processing, reports, analytics.
+System Admin
+Manage users, permissions, settings, integrations, and AI models.
+User management, system settings, audit logs, model configuration.
+Developer / Builder
+Maintain pipeline, database, AI services, and deployment.
+Clear architecture, API routes, worker queues, environment variables, logs.
+The everyday operating model is simple. The user logs in, opens Document Processing, selects or uploads a batch, lets
+the AI process documents, reviews any uncertain fields, clicks Save & Next, and repeats until the batch is complete. The
+system records every document status: queued, processing, extracted, needs review, approved, saved, rejected, or
+failed. Analytics summarize the work done and the confidence of the AI pipeline.
+4. Visual UI Reference and Scene Specifications
+The application must match the generated visual direction. The aesthetic is medical-grade, premium, polished, deep
+navy, white panels, blue accents, high contrast, and clean spacing. The UI is not only decoration: it sells trust. The splash
+and onboarding scenes create commercial confidence before the user enters the working dashboard.
+Scene 1 - Splash Screen
+
+--- PAGE 5 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 5
+Scene 1 is the opening experience. It must use a dark navy gradient background, the supplied blue/white laboratory logo style, the title
+EMP Capturing, the subtitle Artificial Intelligence System, a premium digital wave effect at the bottom, and an initializing progress bar. The
+purpose of the screen is to create a commercial-grade first impression before the software workspace appears. The user should feel that
+they are entering a serious AI-powered medical processing system, not a simple form-entry tool. In the actual build, the splash screen
+should display for a short loading period while frontend assets, authentication state, user session, and initial system health checks are
+prepared. The animation can be CSS-based: logo fade in, title slide up, progress bar loading, wave particles subtly moving. After
+initialization, route the user to onboarding for first-time users or directly to Dashboard for returning users.
+
+--- PAGE 6 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 6
+Scene 2 - Speed and Intelligent Capture
+Scene 2 explains the first value proposition: speed. The visual shows a medical form flowing into an AI block. The built version should show
+the message Fast & Intelligent Capture and explain that EMP captures and extracts medical data from forms in seconds. The card should
+include three benefits: Rapid Data Extraction, High Accuracy, and Seamless Integration. This is not just marketing; these points map
+directly to real features. Rapid extraction connects to the OCR worker. High accuracy connects to confidence scoring and validation.
+Seamless integration connects to the database writer and future export adapters. In the frontend, this screen can be an onboarding
+component with four dots at the bottom and a Next button. The design must keep the exact dark background, large form graphic, arrow
+motion, glowing AI block, and clean feature list.
+
+--- PAGE 7 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 7
+Scene 3 - Powered by Artificial Intelligence
+Scene 3 explains the AI engine. It should communicate that the system can recognize data, map fields, validate extracted results, and
+assign confidence scores. The brain illustration represents the LangChain orchestration layer that coordinates OCR, layout detection, field
+extraction, validation, and learning memory. In the real build, the four side labels map to separate pipeline services: Data Recognition is
+OCR and document image preprocessing; Field Mapping is the structured extraction agent; Data Validation is rule-based checks plus LLM
+reasoning; Confidence Scoring is the uncertainty model that decides whether a field is ready or needs review. The bottom list -
+Understands Unstructured Forms, Validates & Verifies, Learns & Improves - must also be implemented as real behavior through reusable
+prompts, validation rules, stored correction history, and retrieval from examples.
+
+--- PAGE 8 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 8
+Scene 4 - Working Dashboard / Command Center
+Scene 4 is the working command center. The left navigation must include Dashboard, Document Processing, Batch Processing, Document
+History, Validation Queue, Reports, Analytics, System Settings, User Management, and Logout. The center must show page thumbnails
+and the selected medical form. The right panel must show extracted fields, raw data, and validation. The bottom must show the processing
+queue. The top bar must show system online state, notifications, and the logged-in user. This is the main screen OpenCode must
+implement as the reference layout. It must not be a static screenshot. Every tab, metric, button, dropdown, queue row, filter, save action,
+reprocess action, and document status must connect to frontend state, backend routes, and database tables.
+
+--- PAGE 9 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 9
+Raw Data and Validation UI Reference
+This screen clarifies how the checker sees raw extracted data and validation side by side. The raw data table shows the field name,
+extracted value, and confidence score. The validation table compares the extracted value with the expected format, then marks it valid,
+needs review, invalid, or missing. The validation screen is the human-in-the-loop workspace. The checker should not have to inspect every
+field equally. The interface must allow filtering to only issues, editing values inline, approving fields, rejecting fields, and sending corrections
+back into learning memory. The button Approve & Send to Next or Save & Next writes the final approved record to the database and loads
+the next document in the queue.
+
+--- PAGE 10 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 10
+5. End-to-End Functional Workflow
+Step
+User Experience
+System Action
+1. Launch
+User opens the application and sees the EMP splash.
+Frontend loads assets, checks auth, calls health endpoint, initializes settings.
+2. Onboarding
+First-time user sees speed, intelligence, and action scenes.
+UI stores onboarding completion in user profile.
+3. Dashboard
+User sees totals, queue status, processed today, pending review, errors.
+Backend aggregates document and batch tables.
+4. Batch Creation
+User uploads forms or generates demo forms.
+Files are stored, document rows are created, batch status becomes queued.
+5. Document Processing
+User opens a document and sees page thumbnails and selected page.
+Document renderer creates thumbnails and page images; OCR job starts or loads cached results.
+6. AI Extraction
+Extracted fields appear automatically in the Form Fields tab.
+OCR, layout parser, field extraction agent, and schema mapper produce structured JSON.
+7. Raw Data
+User opens Raw Data to see all OCR text and extracted candidates.
+System stores raw OCR, bounding boxes, candidate values, and confidence.
+8. Validation
+User opens Validation to see valid, invalid, missing, and review fields.
+Rule engine checks required fields, dates, phone, codes, IDs, doctor data, duplicates.
+9. Human Review
+User edits only uncertain or failed fields.
+Corrections are logged, saved, and added to learning examples.
+10. Save & Next
+User approves current document.
+Approved record is written; document status updates; next item opens.
+11. Reporting
+Managers inspect throughput, accuracy, and bottlenecks.
+Analytics queries summarize batches, users, corrections, and AI confidence.
+This flow must work for one document first, then scale to many documents. The system should support a test mode where
+the user clicks Generate Demo Batch, enters a number such as 15, 50, or 100, and the system creates that number of
+synthetic medical forms with realistic dummy patient data. The queue then behaves as if real scanned forms were
+uploaded.
+6. LangChain AI Orchestration Architecture
+LangChain acts as the orchestration layer. It does not replace OCR or the database. It coordinates the specialized
+components and gives each agent a clear job. The AI pipeline should be modular so that OpenCode can implement a
+local open-source version first, and later swap providers if needed.
+Core pipeline:
+Upload/Input -> Document Loader -> Image Preprocessor -> OCR Engine -> Layout Parser -> Field Extraction Agent ->
+Schema Mapper -> Validation Agent -> Confidence Scoring -> Human Review -> Database Writer -> Analytics Reporter
+-> Learning Memory
+Agent / Stage
+Job
+Inputs
+Outputs
+Document Loader
+Accept PDF/images, split pages, generate thumbnails, store metadata.
+Uploaded file or generated demo form.
+Document, pages, images, batch rows.
+Image Preprocessor
+Improve readability: deskew, denoise, contrast, crop.
+Page image.
+Cleaned page image.
+OCR Engine
+Read printed and typed text from the form.
+Cleaned image.
+Text blocks, bounding boxes, raw OCR confidence.
+Layout Parser
+Detect sections, labels, checkboxes, tables, and field positions.
+Page image + OCR blocks.
+Field candidates and layout map.
+Field Extraction Agent
+Convert raw OCR into structured medical form fields.
+OCR text, layout map, target schema.
+JSON field object with candidates.
+Validation Agent
+Check completeness and format, detect conflicts, flag uncertainty.
+Extracted JSON + rules + historical examples.
+Validation results per field.
+Confidence Scoring
+Calculate field confidence and document confidence.
+OCR confidence, extraction confidence, rule results.
+Green/yellow/red scores.
+Human Review Agent
+Show only items that require human decision.
+Validation results.
+Approved corrections.
+Database Writer
+Commit approved record and audit trail.
+Approved JSON.
+Patient/order/doctor/document records.
+Analytics Agent
+Summarize throughput, performance, and errors.
+Database events.
+Dashboard metrics and reports.
+Learning Memory
+Save corrections and retrieve similar examples next time.
+Corrections, form patterns.
+Improved extraction context.
+
+--- PAGE 11 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 11
+7. Open-Source AI Components and Their Jobs
+The first build should prioritize open-source or locally runnable components so the prototype can be built without
+expensive subscriptions. The architecture must remain provider-agnostic: use interfaces so that OCR, LLM, embeddings,
+vector database, and storage providers can be replaced later.
+Component
+Recommended Option
+Install / Use
+Job in System
+OCR
+PaddleOCR or Tesseract
+Python package or system install. PaddleOCR for better layout; Tesseract as fallback.
+Read text from scanned forms.
+Image Processing
+OpenCV
+pip install opencv-python
+Deskew, denoise, crop, threshold, improve scanned form quality.
+PDF/Image Rendering
+PyMuPDF / pdf2image
+pip install pymupdf pdf2image
+Convert PDF pages into images and thumbnails.
+LLM Local
+Ollama with Llama 3.1/3.2, Mistral, Qwen, DeepSeek local model if available
+Install Ollama; pull model; call through LangChain.
+Interpret OCR text and return structured JSON fields.
+LangChain
+langchain, langchain-community
+pip install langchain langchain-community
+Coordinate document loader, prompts, tools, memory, and chains.
+Embeddings
+sentence-transformers
+pip install sentence-transformers
+Create vectors from corrected examples and form patterns.
+Vector DB
+Chroma or FAISS
+pip install chromadb faiss-cpu
+Store correction memory and retrieve similar historical cases.
+Validation
+Pydantic + custom rules
+pip install pydantic
+Ensure field schema, required fields, formats, and confidence rules.
+Backend
+FastAPI
+pip install fastapi uvicorn
+API for upload, process, validate, save, reports.
+Database
+PostgreSQL or SQLite for MVP
+Use PostgreSQL preferred; SQLite acceptable for offline demo.
+Structured storage for all app data.
+Worker Queue
+Celery + Redis or RQ
+pip install celery redis
+Process OCR/extraction jobs in background.
+Frontend
+React + Vite + Tailwind
+npm create vite; npm install; npm install tailwind
+Build exact dashboard, splash, onboarding, forms, validation UI.
+OpenCode should create a setup script or README instructions that installs the Python backend
+dependencies, Node frontend dependencies, creates the database, seeds demo data, and starts all
+services. The system should not require a paid API key for the first working prototype. If a cloud provider is
+added later, it should be configurable through environment variables.
+8. Module-by-Module Functional Requirements
+Splash Screen
+●
+Display exact EMP branded splash.
+●
+Animated progress bar.
+●
+Route to onboarding or dashboard.
+●
+System health check indicator.
+Onboarding Scenes
+●
+Scene 1 welcome, Scene 2 speed, Scene 3 intelligence, Scene 4 action/dashboard.
+●
+Next/back controls and pagination dots.
+●
+Remember completion per user.
+Dashboard
+●
+Show total documents, processed today, pending review, completed today, processing count, average confidence,
+error count.
+●
+Recent batches table.
+●
+Quick actions: upload documents, generate demo batch, open validation queue.
+Document Processing
+
+--- PAGE 12 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 12
+●
+Left sidebar with page thumbnails.
+●
+Center document viewer with zoom, next/previous page, download, rotate, reprocess.
+●
+Right extracted data panel with tabs: Form Fields, Raw Data, Validation.
+●
+Bottom processing queue with status and progress.
+Batch Processing
+●
+Create batch, upload multiple files, generate demo forms, set priority, start/pause processing.
+●
+Batch progress, failures, retry, export.
+Document History
+●
+Search completed documents by patient, doctor, code, batch, date, status.
+●
+Open previous extraction result and audit trail.
+Validation Queue
+●
+Show only documents or fields needing review.
+●
+Filter by missing, low confidence, invalid, duplicate, unreadable.
+●
+Bulk approve high-confidence fields.
+Reports
+●
+Daily, weekly, monthly documents processed.
+●
+User productivity, corrections, error types, queue backlog.
+●
+Export PDF/CSV reports.
+Analytics
+●
+Charts for throughput, confidence trend, OCR quality, validation workload.
+●
+Bottleneck detection and AI performance summary.
+System Settings
+●
+AI provider selection, OCR provider, confidence thresholds, validation rules, storage paths, export settings, demo
+generation settings.
+User Management
+●
+Users, roles, permissions, password reset, active sessions, audit visibility.
+Logout
+●
+Clear session and return to login/splash.
+
+--- PAGE 13 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 13
+9. Database Architecture and Data Flow
+The database is the backbone that makes the UI real. Every visual number on the dashboard must come from database
+queries, not hardcoded values. Every document must have rows for metadata, pages, extraction attempts, field values,
+validation results, audit events, and corrections. The database should support both demo generated forms and real
+uploaded forms.
+Table
+Purpose
+Important Fields
+users
+Application users and operators.
+id, name, email, role_id, password_hash, status, created_at
+roles
+Permission groups.
+id, name, permissions_json
+batches
+A group of documents uploaded or generated together.
+id, name, source, status, total_docs, processed_count, created_by, created_at
+documents
+One form/document item.
+id, batch_id, file_name, status, page_count, current_page, confidence_score, created_at
+document_pages
+Rendered pages and thumbnails.
+id, document_id, page_number, image_path, thumbnail_path, width, height
+ocr_results
+Raw OCR output per page.
+id, page_id, engine, raw_text, blocks_json, confidence, created_at
+extraction_runs
+Each AI extraction attempt.
+id, document_id, model, prompt_version, status, confidence, started_at, completed_at
+extracted_fields
+Structured fields from AI.
+id, run_id, field_key, label, value, confidence, source_page, bbox_json, status
+validation_results
+Rule checks per field.
+id, field_id, rule_name, expected_format, status, message
+approved_records
+Final saved medical record.
+id, document_id, patient_json, physician_json, order_json, approved_by, approved_at
+corrections
+Human edits that teach the system.
+id, field_id, old_value, new_value, reason, user_id, created_at
+audit_logs
+Every important action.
+id, user_id, action, entity_type, entity_id, before_json, after_json, created_at
+settings
+System configuration.
+key, value_json, updated_by, updated_at
+reports_cache
+Optional cached analytics.
+id, report_type, date_range, metrics_json, generated_at
+Data flow example:
+A user uploads a PDF. The backend creates a batch row and a document row. The worker renders the pages into image
+files and stores document_pages rows. OCR runs and saves ocr_results. LangChain receives OCR text and form
+schema, then writes extraction_runs and extracted_fields. The validation agent writes validation_results. The UI reads
+extracted_fields and validation_results. The user edits fields, which creates corrections and audit_logs. When Save &
+Next is clicked, the backend creates an approved_records row, marks the document approved, updates batch counters,
+and loads the next queued document.
+10. Form Template and Dummy Data Generation
+Because real forms may not be available at build time, OpenCode must build a form template generator. The template
+must replicate the exact medical necessity/order style shown in the UI: a page with an EMP/Ampath-style logo beside or
+above MPS, section headings, patient information, physician information, order information, order details, and physician
+certification. The document should be generated as a PDF or PNG and stored as the source file for each demo document.
+The generated forms must include realistic dummy values. Examples: patient name, ID/passport number, date of birth,
+gender, phone, address, insurance provider, insurance ID, physician name, NPI/practice number, doctor address, contact
+phone, order date, start date, diagnosis/ICD-10 codes, medical condition description, order type checkboxes, item/service
+ordered, quantity, frequency, and signature/date placeholders. Every generated document should be unique so the AI
+extraction pipeline has real variation to process.
+Demo generation requirement: add a button Generate Demo Batch. The user enters a number such as 15,
+50, or 100. The backend creates that number of form copies, randomizes dummy data, stores the files,
+inserts them into the database, and displays the queue as Document 1 of 100, 2 of 100, etc. This allows the
+full system to be tested without private medical documents.
+Required Form Fields
+
+--- PAGE 14 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 14
+Section
+Fields
+Patient Information
+patient_last_name, first_name, initials, date_of_birth, gender, phone, address, city, province/state, postal_code, insurance_provider, insurance_id
+Physician Information
+physician_name, practice_number_or_npi, address, phone, fax, city, state, zip, office_contact
+Order Information
+date_of_order, start_date, length_of_need, diagnosis_code_1, diagnosis_code_2, diagnosis_code_3, medical_condition_description
+Order Details
+order_type_checkboxes, item_or_service, hcpcs_or_lab_code, quantity, frequency, length_of_need_if_different
+Certification
+certification_statement, physician_signature, date_signed
+
+--- PAGE 15 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 15
+11. API, Backend, and Worker Queue Design
+The backend should expose clean REST endpoints. For MVP, FastAPI is recommended because it integrates well with
+Python OCR, LangChain, workers, and Pydantic validation. The frontend should never directly manipulate files or
+database rows. It should call API endpoints and receive structured JSON.
+Endpoint
+Method
+Purpose
+/api/auth/login
+POST
+Authenticate user and create session/JWT.
+/api/health
+GET
+Return system online status and AI/OCR availability.
+/api/batches
+GET/POST
+List or create batches.
+/api/batches/{id}
+GET
+Read batch summary and documents.
+/api/batches/generate-demo
+POST
+Generate N dummy medical forms and queue them.
+/api/documents/upload
+POST
+Upload PDF/image documents.
+/api/documents/{id}
+GET
+Read document metadata, pages, current extraction, validation.
+/api/documents/{id}/process
+POST
+Start or reprocess OCR/extraction job.
+/api/documents/{id}/fields
+PATCH
+Edit extracted field values.
+/api/documents/{id}/validate
+POST
+Run validation rules.
+/api/documents/{id}/approve
+POST
+Save final approved record and move to next.
+/api/queue
+GET
+Read queue statuses and filters.
+/api/reports/summary
+GET
+Dashboard/report metrics.
+/api/settings
+GET/PATCH
+Read or update system settings.
+/api/users
+GET/POST/PATCH
+Manage users and roles.
+Worker queue jobs:
+●
+render_document_pages
+●
+preprocess_page_image
+●
+run_ocr
+●
+extract_fields_with_langchain
+●
+validate_fields
+●
+calculate_confidence
+●
+write_approved_record
+●
+generate_demo_forms
+●
+build_report_cache
+12. Security, Audit, and Compliance Readiness
+Because this is a medical-document system, the prototype must be built with serious data habits even if the first build
+uses dummy data. Avoid storing real private patient information during testing. Use dummy generated data unless explicit
+permission exists. Add authentication, roles, audit logs, and clear separation between raw OCR data, extracted data, and
+approved records. Every field edit must be traceable to a user and timestamp.
+●
+Use environment variables for secrets and database credentials.
+●
+Hash passwords; do not store plaintext passwords.
+●
+Add role permissions: admin, supervisor, data checker, viewer.
+●
+Log each upload, process, reprocess, edit, validation, approval, export, and delete action.
+
+--- PAGE 16 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 16
+●
+Implement soft-delete for documents so audit history remains available.
+●
+Keep raw files in controlled storage paths with generated names.
+●
+Add a clear demo mode label when dummy data is used.
+●
+Create database migrations so the system can be reproduced safely.
+13. Reports and Analytics Design
+Reports and analytics must prove business value. The system should measure how many documents were processed,
+how many fields were extracted automatically, how many needed human correction, average confidence, processing time
+per document, queue backlog, error types, and throughput per user. These metrics make the product commercially
+persuasive because they show whether automation is reducing manual typing and where the AI needs improvement.
+Metric
+Calculation
+Business Meaning
+Documents processed today
+count approved/processed documents for today
+Daily throughput.
+Pending review
+documents or fields with needs_review status
+Human workload still required.
+AI confidence average
+average document confidence
+Overall extraction quality.
+Correction rate
+corrected fields / total fields
+How much human editing remains.
+Automation rate
+auto-valid fields / total fields
+How much typing was avoided.
+Average processing time
+completed_at - started_at
+Speed of automation pipeline.
+Top error fields
+group validation failures by field_key
+Where to improve prompts/rules.
+User productivity
+approved documents per user per day
+Operational visibility.
+
+--- PAGE 17 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 17
+14. Build Plan for OpenCode
+OpenCode must treat this PDF as the product specification. Build the application as a full-stack project
+with separate frontend and backend folders. The first milestone must deliver a complete
+commercial-looking local demo with dummy generated forms and a working AI pipeline using open-source
+tools. Do not build a static UI only. The UI must be connected to state, API routes, database records, and
+worker jobs.
+Recommended project structure:
+emp-capturing-ai/ frontend/ src/ screens/Splash.jsx screens/Onboarding.jsx screens/Dashboard.jsx
+screens/DocumentProcessing.jsx screens/BatchProcessing.jsx screens/DocumentHistory.jsx
+screens/ValidationQueue.jsx screens/Reports.jsx screens/Analytics.jsx screens/SystemSettings.jsx
+screens/UserManagement.jsx components/DocumentViewer.jsx components/ExtractedDataPanel.jsx
+components/ProcessingQueue.jsx components/Sidebar.jsx components/Topbar.jsx backend/ app/main.py app/models.py
+app/schemas.py app/database.py app/routes/ app/services/ocr_service.py app/services/langchain_pipeline.py
+app/services/validation_service.py app/services/confidence_service.py app/services/form_generator.py
+app/workers/tasks.py app/storage/ migrations/ docs/ README.md docker-compose.yml .env.example
+Milestone 1 - Visual shell: implement splash, onboarding, dashboard, sidebar, topbar, document processing layout,
+extracted data tabs, processing queue, settings/user dropdowns, and logout routing using exact generated visuals as
+reference.
+Milestone 2 - Database and demo data: create schema, migrations, seed users, seed settings, generate 15 demo
+documents, display Document 3 of 15 style queue, and make all dashboard metrics read from the database.
+Milestone 3 - Document generation and viewer: create the EMP/MPS styled form template, generate unique dummy
+PDF/PNG forms, render thumbnails, and load them in the document viewer.
+Milestone 4 - AI pipeline: install and wire OCR, OpenCV preprocessing, LangChain extraction chain, Pydantic schema,
+validation rules, confidence scoring, and raw data storage.
+Milestone 5 - Human review: implement editable fields, raw data table, validation tab, issue filters, Save & Next,
+Reprocess, approve, reject, correction logging, and next document loading.
+Milestone 6 - Reports and admin: implement reports, analytics, settings, users, roles, audit logs, and export functions.
+15. Acceptance Criteria and Test Scenarios
+The build is complete only when the following tests pass:
+●
+Application opens with the EMP splash screen and then shows onboarding scenes or dashboard.
+●
+User can generate a demo batch of 15, 50, or 100 medical forms.
+●
+Generated forms visually match the medical necessity/order form style and include the EMP/Ampath-style logo on the
+form near the MPS heading.
+●
+Document Processing shows page thumbnails, center document viewer, extracted data panel, and processing queue.
+●
+Reprocess starts an OCR/extraction job and updates progress/status.
+●
+Form Fields tab displays structured fields and allows edits.
+●
+Raw Data tab displays OCR text/candidates, extracted values, and confidence scores.
+●
+Validation tab displays expected format, status, and issue messages.
+●
+Save & Next stores the approved record and loads the next document.
+●
+Dashboard metrics update from the database after documents are processed.
+●
+Validation Queue shows low-confidence, missing, invalid, and needs-review items.
+●
+Reports and Analytics calculate real values from database records.
+●
+System Settings lets admin change confidence threshold, OCR engine, AI model, storage path, and demo generation
+settings.
+
+--- PAGE 18 ---
+EMP Capturing AI System - System Analysis and Build Architecture
+Page 18
+●
+User Management creates users, assigns roles, and protects admin routes.
+●
+Audit logs record uploads, reprocesses, edits, approvals, exports, and login/logout actions.
+●
+All data survives page refresh because it is stored in the database.
+Final Builder Instruction Summary
+Build EMP Capturing AI System as a fully working commercial-grade medical form automation platform.
+Match the supplied visuals exactly in style: dark navy command center, blue/white EMP/Ampath-style
+branding, premium splash screen, onboarding scenes, document viewer, extraction panel, raw data,
+validation, processing queue, dashboard stats, reports, analytics, settings, and user management. Use a
+real database, real API, real worker queue, generated demo forms, OCR, LangChain orchestration,
+open-source AI extraction, confidence scoring, validation, human review, Save & Next, correction learning
+memory, and reports. The only dummy part is the patient data. The software itself must be real and
+end-to-end functional.
